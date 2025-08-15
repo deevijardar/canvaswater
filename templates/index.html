@@ -51,9 +51,6 @@
           <h3>Hydration, Elevated</h3>
           <p>Our water does more than quench — it restores, refreshes, and rebalances.</p>
         </article>
-        <article class="card image" role="listitem">
-          <img src="{{ url_for('static', filename='images/sagebackground.jpeg') }}" alt="Bottle close-up" loading="lazy" decoding="async" />
-        </article>
         <article class="card curated" role="listitem">
           <div class="icon" aria-hidden="true">📍</div>
           <h3>Chosen Spaces</h3>
@@ -76,6 +73,62 @@
         </article>
       </div>
       <p class="swipe-hint" aria-hidden="true">Swipe to explore more</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact" aria-labelledby="contact-heading">
+      <div class="contact-container">
+        <h2 id="contact-heading" class="contact-title">Get in Touch</h2>
+        <p class="contact-subtitle">Interested in CNVS? We'd love to hear from you.</p>
+        
+        <form class="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <select id="subject" name="subject" class="form-select" required>
+              <option value="">Select a topic</option>
+              <option value="partnership">Partnership Inquiry</option>
+              <option value="distribution">Distribution</option>
+              <option value="press">Press & Media</option>
+              <option value="general">General Inquiry</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-textarea" rows="5" required></textarea>
+          </div>
+          
+          <button type="submit" class="contact-submit">Send Message</button>
+        </form>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📧</div>
+            <div>
+              <h3>Email</h3>
+              <p>hello@cnvs.water</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div>
+              <h3>Location</h3>
+              <p>Available in select locations</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 

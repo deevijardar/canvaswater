@@ -584,52 +584,10 @@ function bindBottleControls() {
     });
 }
 
-// Page 3: reveal cards on enter, hide in reverse on scroll-up exit
+// Page 3: cards are always visible (no reveal animations)
 function initPuzzleReveal() {
-    if (typeof gsap === 'undefined') return;
-    const section = document.getElementById('puzzle');
-    if (!section) return;
-    const cards = section.querySelectorAll('.puzzle-grid .card');
-    if (!cards.length) return;
-
-    gsap.set(cards, { autoAlpha: 0, y: 16, filter: 'blur(8px)' });
-
-    const tl = gsap.timeline({ paused: true });
-    tl.to(cards, {
-        autoAlpha: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.6,
-        ease: 'power2.out',
-        stagger: 0.18,
-        delay: 0.4
-    });
-
-    let shown = false;
-    let lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
-
-    function tick() {
-        const rect = section.getBoundingClientRect();
-        const viewport = window.innerHeight || document.documentElement.clientHeight;
-        const visible = Math.max(0, Math.min(rect.bottom, viewport) - Math.max(rect.top, 0));
-        const ratio = visible / Math.min(viewport, Math.max(1, rect.height));
-
-        const currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
-        const dir = currentY > lastY ? 'down' : (currentY < lastY ? 'up' : 'none');
-        lastY = currentY;
-
-        if (!shown && ratio >= 0.35 && dir === 'down') {
-            tl.play(0);
-            shown = true;
-        }
-        if (shown && ratio <= 0.12 && dir === 'up') {
-            tl.reverse();
-            shown = false;
-        }
-
-        requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+    // Cards are always visible - no animations needed
+    return;
 }
 
 
