@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNVS Water</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}" />
+  <!-- Mobile & PWA niceties -->
+  <meta name="theme-color" content="#0e1116">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="{{ url_for('static', filename='images/logotype_white.png') }}" sizes="32x32">
+</head>
+<body>
+  <main class="page">
+    <!-- Hero Section -->
+    <section id="hero" class="section hero" aria-label="Intro">
+      <div class="hero-inner">
+        <img class="brand-logo" src="{{ url_for('static', filename='images/logotype_white_1.png') }}" alt="CNVS" />
+        <p class="tagline">Still in Thought. Still in Form.</p>
+      </div>
+    </section>
+
+    <!-- Bottle Animation Section -->
+    <div id="bottle-wrapper" data-scroll-multiplier="2.5">
+      <section id="bottle-section" class="section bottle-section" aria-label="3D bottle showcase">
+        <div id="container" class="three-container" aria-label="3D water bottle"></div>
+        <div class="bottle-ui">
+          <!-- Bottle switch controls -->
+          <div class="bottle-controls" role="group" aria-label="Select bottle">
+            <button class="pill active" data-bottle="SAGE" aria-pressed="true">Sage</button>
+            <button class="pill" data-bottle="MIMESIS" aria-pressed="false">Mimesis</button>
+            <button class="pill" data-bottle="RSOL" aria-pressed="false">Rsol</button>
+          </div>
+        </div>
+      </section>
+      <!-- Spacer will be injected here by JS to extend scroll without growing the section height -->
+    </div>
+
+    <!-- Puzzle Grid Section -->
+    <section id="puzzle" class="section puzzle" aria-labelledby="puzzle-heading">
+      <h2 id="puzzle-heading" class="sr-only">Highlights</h2>
+      <div class="puzzle-grid" role="list">
+        <article class="card feature" role="listitem">
+          <div class="icon" aria-hidden="true">💧</div>
+          <h3>Pure by Design</h3>
+          <p>Filtered to preserve mineral balance, clarity, and taste — nothing more, nothing less.</p>
+        </article>
+        <article class="card stat" role="listitem">
+          <h3>Hydration, Elevated</h3>
+          <p>Our water does more than quench — it restores, refreshes, and rebalances.</p>
+        </article>
+        <article class="card image" role="listitem">
+          <img src="{{ url_for('static', filename='images/sagebackground.jpeg') }}" alt="Bottle close-up" loading="lazy" decoding="async" />
+        </article>
+        <article class="card curated" role="listitem">
+          <div class="icon" aria-hidden="true">📍</div>
+          <h3>Chosen Spaces</h3>
+          <p>You'll find us only where quality, culture, and intent meet.</p>
+        </article>
+        <article class="card story" role="listitem">
+          <h3>The CNVS Approach</h3>
+          <p>A quiet pursuit of clarity — in water, in design, in purpose.</p>
+        </article>
+        <article class="card sustainability" role="listitem">
+          <div class="icon" aria-hidden="true">♻️</div>
+          <h3>Sustainably Crafted</h3>
+          <p>Every bottle reflects a commitment to reduced impact and thoughtful reuse.</p>
+        </article>
+        <article class="card testimonial" role="listitem">
+          <blockquote>
+            "A pause in your day — bottled."
+          </blockquote>
+          <cite>— CNVS customer</cite>
+        </article>
+      </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe to explore more</p>
+    </section>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/DRACOLoader.js"></script>
+
+  <!-- App Scripts -->
+  <script src="{{ url_for('static', filename='js/bottle_animation.js') }}" defer></script>
+  <noscript>
+    <style>.three-container{display:none!important}</style>
+    <div style="padding:16px; text-align:center; color:#e6e8eb">Please enable JavaScript to experience the 3D showcase.</div>
+  </noscript>
+</body>
+</html> 

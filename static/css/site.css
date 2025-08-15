@@ -1,0 +1,331 @@
+:root {
+  --bg-hero: radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,0.08), rgba(255,255,255,0) 40%), linear-gradient(180deg, #0e1116, #0a0c10);
+  --bg-puzzle: linear-gradient(180deg, #0b0d12, #0f131a);
+  --accent: #8ecae6;
+  --accent-2: #bde0fe;
+  --text: #e6e8eb;
+  --muted: #9aa0a6;
+
+  /* Bottle gradients used by Three.js script */
+  --sage-gradient: linear-gradient(
+    to top,
+    #021019 0%,     /* deep abyss */
+    #0a1f2e 30%,    /* dark teal-blue */
+    #154057 60%,    /* mid-depth blue */
+    #4f7a96 100%    /* light near-surface */);
+  --mimesis-gradient: linear-gradient(to top, #2b1000 0%, #5c1a00 30%, #a1440f 60%, #ff9b50 100%);
+  --rsol-gradient:  linear-gradient(
+    to top,
+    #280812 0%,   /* deep bark / shadow */
+    #661c36 30%,  /* rich cherry pink */
+    #aa3e6b 65%,  /* vibrant blossom pink */
+    #f2b5cc 100%  /* soft pastel petals */
+  );
+  --current-gradient: var(--sage-gradient);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: #0e1116;
+}
+
+/* Fixed gradient background overlay for mobile compatibility */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--current-gradient);
+  will-change: transform;
+}
+
+.page {
+  min-height: 100%;
+}
+
+.section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/******************** Hero ********************/
+.hero {
+  background: transparent;
+}
+.hero-inner {
+  text-align: center;
+  transform: translateY(-4vh);
+}
+.brand {
+  font-size: clamp(42px, 7vw, 120px);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.tagline {
+  margin-top: 14px;
+  font-size: clamp(16px, 2.2vw, 24px);
+  color: var(--muted);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+.btn.primary {
+  margin-top: 36px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1a73e8, #1558b0);
+  color: white;
+  border: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .5s, box-shadow .5s;
+  box-shadow: 0 8px 24px rgba(26,115,232,0.25), inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.btn.primary:hover {
+  transform: translateZ(0) scale(1.035);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 44px rgba(26,115,232,0.35), inset 0 0 0 1px rgba(255,255,255,0.14);
+}
+
+/* Hero logo image */
+.brand-logo { width: min(60vw, 480px); height: auto; display: inline-block; }
+@media (max-width: 600px) { .brand-logo { width: min(70vw, 320px); } }
+
+/******************** Bottle Section ********************/
+.bottle-section {
+  background: transparent;
+  transition: background 0.6s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.bottle-section.sticky {
+  position: sticky;
+  top: 0;
+}
+.three-container {
+  position: absolute;
+  inset: 0;
+}
+.three-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.bottle-ui {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: end;
+  align-items: end;
+  padding: 24px;
+}
+/* bottle hint and progress removed */
+
+/******************** Puzzle Grid ********************/
+.puzzle {
+  background: transparent;
+  padding: 6vh 6vw;
+}
+.puzzle-grid {
+  width: min(1200px, 100%);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 120px;
+  gap: 22px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  padding: 24px;
+  transition: all .4s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left .6s ease;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover { 
+  transform: translateY(-8px) scale(1.02); 
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.card:active {
+  transform: translateY(-4px) scale(1.01);
+  transition: all .2s ease;
+}
+.card h3 { margin: 6px 0 8px; font-weight: 600; }
+.card p { margin: 0; color: var(--muted); }
+.card .icon { 
+  font-size: 24px; 
+  transition: all .3s ease;
+  display: inline-block;
+  transform-origin: center;
+}
+
+.card:hover .icon {
+  transform: scale(1.1) rotate(3deg);
+  filter: brightness(1.2);
+}
+
+/* Special interactions for different card types */
+.card.feature:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+.card.stat:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+.card.image {
+  transition: all .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.card.image:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.1) contrast(1.1);
+}
+
+.card.image img {
+  transition: all .4s ease;
+}
+
+.card.story:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+.card.sustainability:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+.card.testimonial:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+.card.testimonial blockquote {
+  transition: all .3s ease;
+}
+
+.card.testimonial:hover blockquote {
+  transform: translateX(4px);
+  color: var(--text);
+}
+
+.card.curated:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+}
+
+/* Layout mapping */
+.feature { grid-column: span 3; grid-row: span 2; }
+.stat { grid-column: span 2; grid-row: span 2; display: grid; place-items: center; text-align: center; }
+.image { grid-column: span 3; grid-row: span 3; overflow: hidden; padding: 0; }
+.image img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; display: block; }
+.story { grid-column: span 3; grid-row: span 2; }
+.sustainability { grid-column: span 2; grid-row: span 2; }
+.testimonial { grid-column: span 4; grid-row: span 2; display: grid; align-content: center; }
+.testimonial blockquote { font-size: clamp(16px, 2.5vw, 28px); margin: 0 0 6px; }
+.testimonial cite { color: var(--muted); font-style: normal; }
+
+.stat-value { font-size: clamp(32px, 6vw, 64px); font-weight: 800; background: linear-gradient(180deg, #fff, #bcd2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Mobile: stacked swipeable cards */
+@media (max-width: 900px) {
+  .puzzle { padding: 5vh 0; }
+  .puzzle-grid { grid-template-columns: 100%; grid-auto-rows: auto; gap: 16px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; grid-auto-flow: column; }
+  .card { min-width: 80vw; scroll-snap-align: center; }
+  .image { min-width: 90vw; }
+}
+
+/* Accessibility / motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary, .card { transition: none; }
+  .progress-fill { transition: none; }
+  .card::before { display: none; }
+  .card:hover .icon { transform: none; }
+  .card.image:hover img { transform: none; }
+  .card.testimonial:hover blockquote { transform: none; }
+}
+
+/* Subtle pulse animation for icons */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.card .icon {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+.card:hover .icon {
+  animation: none;
+}
+
+/* Focus states for accessibility */
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth text color transitions */
+.card h3, .card p {
+  transition: color .3s ease;
+}
+
+.card:hover h3 {
+  color: var(--text);
+}
+
+.card:hover p {
+  color: var(--text);
+  opacity: 0.9;
+} 
+
+/* ===== Overrides: Bottle controls + Page 3 uniform grid ===== */
+.bottle-controls { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 12px; z-index: 2; }
+.bottle-controls .pill { padding: 12px 20px; border-radius: 999px; background: rgba(0,0,0,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.24); backdrop-filter: blur(6px); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .25s, border-color .25s, transform .15s; }
+.bottle-controls .pill:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.38); }
+.bottle-controls .pill.active, .bottle-controls .pill[aria-pressed="true"] { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); }
+@media (max-width: 900px) { .bottle-controls { bottom: 30px; gap: 10px; } .bottle-controls .pill { padding: 10px 16px; font-size: 13px; } }
+
+/* Page 3: enforce uniform grid across viewports */
+.puzzle-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 240px; gap: 22px; align-items: stretch; }
+.card { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.card p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.feature, .stat, .image, .story, .sustainability, .testimonial { grid-column: span 1 !important; grid-row: span 1 !important; }
+.stat { align-items: center; text-align: center; }
+.testimonial { align-content: center; }
+.testimonial blockquote { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.swipe-hint { display: none; }
+
+@media (max-width: 900px) {
+  .puzzle { padding: 5vh 4vw; }
+  .puzzle-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; gap: 14px; padding: 0; overflow-x: visible; scroll-snap-type: none; grid-auto-flow: row; }
+  .card { min-width: auto; }
+  .image { min-width: auto; }
+} 
